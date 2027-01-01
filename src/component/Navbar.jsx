@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "../styles/Navbar.css";
 
-function Navbar() {
+function Navbar({ user, onLogout }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
@@ -36,8 +36,19 @@ function Navbar() {
         </div>
 
         <div className="nav-account-links">
-          <Link className="nav-login" to="/login">Log in</Link>
-          <Link className="nav-join" to="/signup">Join the era <span>↗</span></Link>
+          {user ? (
+            <>
+              <Link className="nav-login" to={user.Role === "admin" ? "/admin" : "/account"}>
+                {user.Role === "admin" ? "Admin panel" : user.Name}
+              </Link>
+              <button className="nav-login" type="button" onClick={onLogout}>Log out</button>
+            </>
+          ) : (
+            <>
+              <Link className="nav-login" to="/login">Log in</Link>
+              <Link className="nav-join" to="/signup">Join the era <span>↗</span></Link>
+            </>
+          )}
         </div>
       </nav>
 
@@ -54,8 +65,8 @@ function Navbar() {
               <Link to="/features"><span>02</span> Website features</Link>
               <Link to="/about"><span>03</span> Our story</Link>
               <Link to="/contact"><span>04</span> Contact the team</Link>
-              <Link to="/account"><span>05</span> Member account</Link>
-              <Link to="/admin"><span>06</span> Admin dashboard</Link>
+              {user && <Link to="/account"><span>05</span> Member account</Link>}
+              {user && user.Role === "admin" && <Link to="/admin"><span>06</span> Admin dashboard</Link>}
             </div>
             <div className="explore-group explore-creators">
               <p>THE CREATORS</p>
