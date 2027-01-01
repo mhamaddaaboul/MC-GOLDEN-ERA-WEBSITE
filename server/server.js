@@ -202,7 +202,16 @@ app.put("/creators/:id", checkAdmin, (req, res) => {
       return res.status(500).json({ error: "Could not update creator." });
     }
     if (data.affectedRows === 0) {
-      return res.status(404).json({ error: "Creator not found or no changes were made." });
+      return db.query("SELECT CreatorID FROM creators WHERE CreatorID = ?", [req.params.id], (checkErr, rows) => {
+        if (checkErr) {
+          console.log(checkErr);
+          return res.status(500).json({ error: "Could not confirm the creator update." });
+        }
+        if (rows.length === 0) {
+          return res.status(404).json({ error: "Creator not found." });
+        }
+        return res.json({ message: "Creator details are unchanged." });
+      });
     }
     return res.json({ message: "Creator updated." });
   });
@@ -312,7 +321,16 @@ app.put("/series/:id", checkAdmin, (req, res) => {
       return res.status(500).json({ error: "Could not update series." });
     }
     if (data.affectedRows === 0) {
-      return res.status(404).json({ error: "Series not found or no changes were made." });
+      return db.query("SELECT SeriesID FROM series WHERE SeriesID = ?", [req.params.id], (checkErr, rows) => {
+        if (checkErr) {
+          console.log(checkErr);
+          return res.status(500).json({ error: "Could not confirm the series update." });
+        }
+        if (rows.length === 0) {
+          return res.status(404).json({ error: "Series not found." });
+        }
+        return res.json({ message: "Series details are unchanged." });
+      });
     }
     return res.json({ message: "Series updated." });
   });
@@ -385,7 +403,16 @@ app.put("/contact/:id/status", checkAdmin, (req, res) => {
       return res.status(500).json({ error: "Could not update message status." });
     }
     if (data.affectedRows === 0) {
-      return res.status(404).json({ error: "Message not found or status unchanged." });
+      return db.query("SELECT MessageID FROM contact_messages WHERE MessageID = ?", [req.params.id], (checkErr, rows) => {
+        if (checkErr) {
+          console.log(checkErr);
+          return res.status(500).json({ error: "Could not confirm the message status." });
+        }
+        if (rows.length === 0) {
+          return res.status(404).json({ error: "Message not found." });
+        }
+        return res.json({ message: "Message status is unchanged." });
+      });
     }
     return res.json({ message: "Message status updated." });
   });
@@ -450,7 +477,16 @@ app.put("/users/:id/role", checkAdmin, (req, res) => {
       return res.status(500).json({ error: "Could not update user role." });
     }
     if (data.affectedRows === 0) {
-      return res.status(404).json({ error: "User not found or role unchanged." });
+      return db.query("SELECT UserID FROM users WHERE UserID = ?", [req.params.id], (checkErr, rows) => {
+        if (checkErr) {
+          console.log(checkErr);
+          return res.status(500).json({ error: "Could not confirm the user role." });
+        }
+        if (rows.length === 0) {
+          return res.status(404).json({ error: "User not found." });
+        }
+        return res.json({ message: "User role is unchanged." });
+      });
     }
     return res.json({ message: "User role updated." });
   });
