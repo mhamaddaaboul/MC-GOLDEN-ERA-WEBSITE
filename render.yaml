@@ -2,12 +2,13 @@ databases:
   - name: mc-golden-era-db
     databaseName: mc_golden_era
     user: mc_golden_era
-    plan: basic-256mb
+    plan: free
     ipAllowList: []
 services:
   - type: web
     name: mc-golden-era-api
     runtime: node
+    plan: free
     rootDir: server
     buildCommand: npm install
     startCommand: npm start
