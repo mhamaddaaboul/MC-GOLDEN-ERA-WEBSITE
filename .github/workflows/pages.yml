@@ -28,6 +28,15 @@ jobs:
         run: |
           node --check server/server.js
           node --check server/config.js
+      - name: Verify production API address is configured
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          if [ -z "$REACT_APP_API_URL" ]; then
+            echo "Set the REACT_APP_API_URL repository variable before deploying GitHub Pages."
+            exit 1
+          fi
+        env:
+          REACT_APP_API_URL: ${{ vars.REACT_APP_API_URL }}
       - name: Build React site
         run: npm run build
         env:
