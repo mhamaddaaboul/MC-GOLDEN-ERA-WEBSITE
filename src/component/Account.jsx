@@ -1,2 +1,43 @@
-import {useEffect,useState} from "react";import {useNavigate,Link} from "react-router-dom";import {clearSession} from "../api";
-export default function Account(){const [user,setUser]=useState(null),nav=useNavigate();useEffect(()=>{try{const u=JSON.parse(localStorage.getItem("mcge_user")||"null");if(!u)nav("/login");else setUser(u);}catch{nav("/login");}},[nav]);return <main className="phase2-auth"><section><p className="phase2-eyebrow">MEMBER SPACE</p><h1>Your account</h1>{user&&<><p>Welcome, <strong>{user.name}</strong>.</p><p>Role: {user.role}</p><p>Join the discussion in the <Link to="/community">community archive</Link>.</p><button onClick={()=>{clearSession();nav("/login");}}>Log out</button></>}</section></main>;}
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { clearCurrentUser, getCurrentUser } from "../api";
+
+export default function Account() {
+  const [user, setUser] = useState(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const currentUser = getCurrentUser();
+
+    if (!currentUser) {
+      navigate("/login");
+    } else {
+      setUser(currentUser);
+    }
+  }, [navigate]);
+
+  const handleLogout = () => {
+    clearCurrentUser();
+    navigate("/login");
+  };
+
+  return (
+    <main className="phase2-auth">
+      <section>
+        <p className="phase2-eyebrow">MEMBER SPACE</p>
+        <h1>Your account</h1>
+
+        {user && (
+          <>
+            <p>Welcome, <strong>{user.Name}</strong>.</p>
+            <p>Account type: {user.Role}</p>
+            <p>
+              Visit the <Link to="/community">community archive</Link> to explore creators and series.
+            </p>
+            <button onClick={handleLogout}>Log out</button>
+          </>
+        )}
+      </section>
+    </main>
+  );
+}
