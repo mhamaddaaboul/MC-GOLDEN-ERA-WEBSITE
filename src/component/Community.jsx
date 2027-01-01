@@ -17,8 +17,9 @@ export default function Community() {
     }
   };
   // Load the database records when the community page opens.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { loadData(); }, []);
+  useEffect(() => { loadData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <main className="phase2-community">
       <header><p className="phase2-eyebrow">THE COMMUNITY ARCHIVE</p><h1>Creators & Series</h1><p>Explore the Minecraft creators and series from the Golden Era.</p></header>
