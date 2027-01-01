@@ -1,46 +1,88 @@
 # MC Golden Era
 
-A React fan/community site celebrating Minecraft creators and series. Phase 2 adds a Node.js REST API and PostgreSQL database for member accounts, a content archive, comments, and contact messages.
+A fan-made React website celebrating Minecraft creators and series from the Minecraft Golden Era.
 
-## Phase 2 features
-- Node.js 20+ / Express API and health endpoint.
-- PostgreSQL relational database: users, creators, series, comments, contact_messages.
-- Signup/login with bcrypt password hashing and JWT.
-- Role-based access: member and admin (signup never creates administrators).
-- Full administrator CRUD for creators and series.
-- Community comments, owner/admin deletion, persistent contact form and admin inbox.
-- Admin dashboard with metrics, user role management and message status handling.
-- Zod validation, safe SQL parameterization, centralized errors, Helmet, CORS, and rate limiting.
+## Phase 2 project structure
 
-## Stack
-React, React Router, JavaScript, CSS; Node.js, Express, PostgreSQL, pg, bcryptjs, jsonwebtoken, Zod.
-GitHub Pages is the static frontend host. Render runs the Node API and PostgreSQL.
+The frontend and backend are kept in separate folders inside the same GitHub repository:
 
-## Frontend local setup
+```
+MC-GOLDEN-ERA-WEBSITE/
+  public/                 Frontend images and files
+  src/                    React frontend
+  server/                 Node.js backend only
+    config.js              MySQL connection
+    database.sql           Database and table creation
+    server.js              Express API routes
+    package.json           Backend packages
+    README.md              Backend instructions
+  package.json             Frontend packages
+```
+
+You can open the main `MC-GOLDEN-ERA-WEBSITE` folder in one VS Code window for the frontend, and open only its `server` folder in a second VS Code window for the backend.
+
+## Technologies used from CSCI426 class examples
+
+- React with `useState` and `useEffect`
+- Axios for frontend requests
+- Node.js
+- Express
+- CORS
+- MySQL / MariaDB
+- SQL tables, primary keys, foreign keys, SELECT, INSERT, UPDATE, DELETE, and JOIN
+- Git and GitHub
+
+The backend uses the same general pattern shown in the course examples: `express()`, `app.use(cors())`, `app.use(express.json())`, `db.query()`, and SQL placeholders (`?`).
+
+## Frontend setup
+
+Open a terminal in the main project folder and run:
+
 ```bash
 npm install
+npm start
 ```
-Create root `.env`: `REACT_APP_API_URL=http://localhost:5000/api`
-Run `npm start` (http://localhost:3000).
 
-## Backend local setup
-Create PostgreSQL database `mc_golden_era`. Then:
+The React website opens at `http://localhost:3000`.
+
+## Backend setup
+
+1. Start Apache and MySQL in XAMPP.
+2. Open phpMyAdmin.
+3. Import `server/database.sql`.
+4. Check `server/config.js`. The default connection is host `localhost`, user `root`, empty password, database `mc_golden_era_db`. Change the password in this file only when your MySQL installation uses a password.
+5. Open a second VS Code window and open the `server` folder.
+6. Open a terminal in that folder and run:
+
 ```bash
-cd server
 npm install
+npm start
 ```
-Copy `.env.example` to `.env`; configure DATABASE_URL, JWT_SECRET (32+ random characters), CLIENT_ORIGIN=http://localhost:3000 and optional DATABASE_SSL. Then run:
-```bash
-npm run db:migrate
-npm run db:seed
-npm run dev
+
+The backend runs at `http://localhost:5000`.
+
+Test these addresses in your browser:
+- `http://localhost:5000/creators`
+- `http://localhost:5000/series`
+
+## Login and administrator role
+
+Sign up through the website. Every new account is created with the `member` role.
+
+To grant administrator access to your own account for the class project, open phpMyAdmin, choose the `mc_golden_era_db` database, open the SQL tab, and run:
+
+```sql
+UPDATE users SET Role = 'admin' WHERE Email = 'YOUR_EMAIL';
 ```
-For first admin bootstrap, set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD (12+ characters) in private backend .env before seeding. Never commit secrets.
 
-## Docs
-See [server/README.md](server/README.md) for API endpoints, database relationships, and Render setup. Existing Phase 1 screenshots remain in docs/screenshots.
+Replace `YOUR_EMAIL` with the email you used to sign up. Log out and log in again.
 
-## Deployment
-Deploy frontend as a static React build to GitHub Pages. The app uses hash-based routes for static hosting. Set `REACT_APP_API_URL` to your Render API URL before building. Deploy `server/` as a Render web service using the root `render.yaml` Blueprint, provision PostgreSQL, then run migrations and seed commands from Render Shell. Set `CLIENT_ORIGIN` to the deployed frontend origin. GitHub Pages does not run Node.js APIs.
+## Database relationship
+
+One creator can have many series. The `series.CreatorID` foreign key references `creators.CreatorID`. Users have a `Role` value of `member` or `admin`. Contact form messages are also stored in the database.
+
+## Notes about deployment
+
+The frontend is prepared for GitHub Pages. The Node.js backend must be hosted separately on Render or Railway as required by the assignment. A hosted backend also needs an internet-accessible MySQL database; the local XAMPP database at `localhost` is only for local development. The local connection in `server/config.js` must be changed to the remote database connection when deployment is set up. Do not publish real database passwords.
 
 This is a student fan-made educational project and is not affiliated with the featured creators or Mojang.
