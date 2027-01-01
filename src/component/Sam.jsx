@@ -26,7 +26,7 @@ function Sam() {
           onClick={() => setSelectedVideo("pzBt4KZrWCY")}
         >
           <img
-            src="/images/YHS.jpg"
+            src={`${process.env.PUBLIC_URL}/images/YHS.jpg`}
             alt="Sam Video 1"
           />
 
@@ -44,7 +44,7 @@ function Sam() {
           onClick={() => setSelectedVideo("sAvCUxCL8Xg")}
         >
           <img
-            src="/TS.jpg"
+            src={`${process.env.PUBLIC_URL}/TS.jpg`}
             alt="Sam Video 2"
           />
 
