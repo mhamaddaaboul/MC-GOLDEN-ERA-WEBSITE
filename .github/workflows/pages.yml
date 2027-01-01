@@ -3,7 +3,7 @@ on:
   push:
     branches: [main, phase-2-backend, golden-era-redesign]
   pull_request:
-    branches: [main]
+    branches: [main, phase-2-backend]
 permissions:
   contents: read
   pages: write
