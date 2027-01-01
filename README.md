@@ -1,87 +1,46 @@
 # MC Golden Era
 
-A React-based fan website celebrating the Minecraft creators and series that made Minecraft's Golden Era memorable.
+A React fan/community site celebrating Minecraft creators and series. Phase 2 adds a Node.js REST API and PostgreSQL database for member accounts, a content archive, comments, and contact messages.
 
-## Website preview
+## Phase 2 features
+- Node.js 20+ / Express API and health endpoint.
+- PostgreSQL relational database: users, creators, series, comments, contact_messages.
+- Signup/login with bcrypt password hashing and JWT.
+- Role-based access: member and admin (signup never creates administrators).
+- Full administrator CRUD for creators and series.
+- Community comments, owner/admin deletion, persistent contact form and admin inbox.
+- Admin dashboard with metrics, user role management and message status handling.
+- Zod validation, safe SQL parameterization, centralized errors, Helmet, CORS, and rate limiting.
 
-### Home
-![MC Golden Era home page](docs/screenshots/home.jpg)
+## Stack
+React, React Router, JavaScript, CSS; Node.js, Express, PostgreSQL, pg, bcryptjs, jsonwebtoken, Zod.
+GitHub Pages is the static frontend host. Render runs the Node API and PostgreSQL.
 
-### About
-![About page](docs/screenshots/About.png)
-
-### Features
-![Features page](docs/screenshots/features.jpg)
-
-### Creator pages
-
-**Ssundee**
-
-![Ssundee creator page](docs/screenshots/ssundee.jpg)
-
-**Sam Gladiator**
-
-![Sam Gladiator creator page](docs/screenshots/sam.jpg)
-
-**Stampy**
-
-![Stampy creator page](docs/screenshots/stampy.jpg)
-
-**Aphmau**
-
-![Aphmau creator page](docs/screenshots/aphmau.png)
-
-### Contact
-![Contact page](docs/screenshots/contact.jpg)
-
-## Pages and features
-
-- **Home:** introduces MC Golden Era and highlights featured creators.
-- **About:** explains the purpose and background of the fan-made project.
-- **Features:** presents the main features available on the website.
-- **Creator pages:** dedicated pages for Ssundee, Sam Gladiator, Aphmau, and Stampy, including creator information, series images, and embedded YouTube videos.
-- **Interactive video player:** selecting a series card changes the embedded video on the creator page.
-- **Contact:** a form interface where visitors can enter their name, email, subject, and message.
-
-## Technologies
-
-- React
-- React Router
-- JavaScript
-- CSS
-- YouTube embedded videos
-
-## Run the project locally
-
-1. Install [Node.js](https://nodejs.org/).
-2. Clone this repository.
-3. Open the project folder in a terminal.
-4. Install the dependencies:
-
-   ```bash
-   npm install
-   ```
-
-5. Start the development server:
-
-   ```bash
-   npm start
-   ```
-
-6. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## Create a production build
-
-Run:
-
+## Frontend local setup
 ```bash
-npm run build
+npm install
 ```
+Create root `.env`: `REACT_APP_API_URL=http://localhost:5000/api`
+Run `npm start` (http://localhost:3000).
 
-This creates an optimized production build in the `build` folder.
+## Backend local setup
+Create PostgreSQL database `mc_golden_era`. Then:
+```bash
+cd server
+npm install
+```
+Copy `.env.example` to `.env`; configure DATABASE_URL, JWT_SECRET (32+ random characters), CLIENT_ORIGIN=http://localhost:3000 and optional DATABASE_SSL. Then run:
+```bash
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
+For first admin bootstrap, set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD (12+ characters) in private backend .env before seeding. Never commit secrets.
 
-## Important notes
+## Docs
+See [server/README.md](server/README.md) for API endpoints, database relationships, and Render setup. Existing Phase 1 screenshots remain in docs/screenshots.
 
-- The Contact form currently displays an on-screen confirmation in the browser. It does not send or store messages because a backend or form service has not been connected.
-- The Videos navigation item opens the creator's external YouTube channel.
-- This is a fan-made educational project and is not affiliated with the featured creators or Mojang.
+## Deployment
+Deploy frontend as a static React build to GitHub Pages. The app uses hash-based routes for static hosting. Set `REACT_APP_API_URL` to your Render API URL before building. Deploy `server/` as a Render web service using `server/render.yaml`, provision PostgreSQL, then run migrations and seed commands from Render Shell. Set `CLIENT_ORIGIN` to the deployed frontend origin. GitHub Pages does not run Node.js APIs.
+
+This is a student fan-made educational project and is not affiliated with the featured creators or Mojang.

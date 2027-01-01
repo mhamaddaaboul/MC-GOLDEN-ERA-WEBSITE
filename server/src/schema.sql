@@ -1,0 +1,30 @@
+CREATE TABLE IF NOT EXISTS users (
+ id BIGSERIAL PRIMARY KEY, name VARCHAR(80) NOT NULL, email VARCHAR(254) NOT NULL UNIQUE,
+ password_hash TEXT NOT NULL, role VARCHAR(10) NOT NULL DEFAULT 'member' CHECK(role IN ('member','admin')),
+ created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS creators (
+ id BIGSERIAL PRIMARY KEY, slug VARCHAR(60) NOT NULL UNIQUE, name VARCHAR(100) NOT NULL,
+ tagline VARCHAR(180), bio TEXT NOT NULL, channel_url TEXT, image_path TEXT,
+ is_published BOOLEAN NOT NULL DEFAULT TRUE, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS series (
+ id BIGSERIAL PRIMARY KEY, creator_id BIGINT NOT NULL REFERENCES creators(id) ON DELETE CASCADE,
+ title VARCHAR(140) NOT NULL, description TEXT NOT NULL, video_url TEXT, thumbnail_path TEXT,
+ release_year SMALLINT CHECK(release_year IS NULL OR release_year BETWEEN 2000 AND 2100),
+ is_published BOOLEAN NOT NULL DEFAULT TRUE, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+ UNIQUE(creator_id,title)
+);
+CREATE TABLE IF NOT EXISTS contact_messages (
+ id BIGSERIAL PRIMARY KEY, user_id BIGINT REFERENCES users(id) ON DELETE SET NULL,
+ name VARCHAR(80) NOT NULL, email VARCHAR(254) NOT NULL, subject VARCHAR(140) NOT NULL, message TEXT NOT NULL,
+ status VARCHAR(12) NOT NULL DEFAULT 'new' CHECK(status IN ('new','read','replied','archived')), created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS comments (
+ id BIGSERIAL PRIMARY KEY, user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ series_id BIGINT NOT NULL REFERENCES series(id) ON DELETE CASCADE, body VARCHAR(1000) NOT NULL,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_series_creator ON series(creator_id);
+CREATE INDEX IF NOT EXISTS idx_comments_series ON comments(series_id,created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_messages_status ON contact_messages(status,created_at DESC);
