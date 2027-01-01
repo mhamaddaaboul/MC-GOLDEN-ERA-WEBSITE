@@ -3,10 +3,14 @@ import cors from "cors";
 import db from "./config.js";
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT) || 5000;
 
 app.use(cors());
 app.use(express.json());
+app.use((req, res, next) => {
+  if (!req.body) req.body = {};
+  next();
+});
 
 // Check administrator access against the users table.
 // This follows the simple class-project approach and is for coursework/local testing.
