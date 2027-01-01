@@ -21,6 +21,10 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm install --no-audit --no-fund
+      - name: Check backend JavaScript syntax
+        run: |
+          node --check server/server.js
+          node --check server/config.js
       - name: Build React site
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
