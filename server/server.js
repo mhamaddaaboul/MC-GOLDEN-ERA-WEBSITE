@@ -326,6 +326,15 @@ app.put("/users/:id/role", checkAdmin, (req, res) => {
   });
 });
 
+db.connect((err) => {
+  if (err) {
+    console.log("Could not connect to MySQL. Check config.js and make sure MySQL is running.");
+    console.log(err);
+    return;
+  }
+  console.log("Connected to the MySQL database.");
+});
+
 app.listen(5000, () => {
   console.log("Connected to the backend on port 5000.");
 });
