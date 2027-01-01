@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: mc-golden-era-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install --no-audit --no-fund
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: mc_golden_era_db
+      - key: DB_PORT
+        value: "3306"

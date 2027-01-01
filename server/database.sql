@@ -1,6 +1,6 @@
 -- MC Golden Era database
--- MySQL / MariaDB (phpMyAdmin import)
--- The script creates the database, tables, relationships and starter content.
+-- MySQL / MariaDB. Import this file using phpMyAdmin.
+-- Creates the database, related tables, and the original creator/series content.
 
 CREATE DATABASE IF NOT EXISTS mc_golden_era_db
   CHARACTER SET utf8mb4
@@ -8,7 +8,6 @@ CREATE DATABASE IF NOT EXISTS mc_golden_era_db
 
 USE mc_golden_era_db;
 
--- 1. Website accounts. New registrations are members by default.
 CREATE TABLE IF NOT EXISTS users (
   UserID INT NOT NULL AUTO_INCREMENT,
   Name VARCHAR(80) NOT NULL,
@@ -19,7 +18,6 @@ CREATE TABLE IF NOT EXISTS users (
   UNIQUE KEY unique_user_email (Email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 2. Minecraft creators.
 CREATE TABLE IF NOT EXISTS creators (
   CreatorID INT NOT NULL AUTO_INCREMENT,
   Slug VARCHAR(60) NOT NULL,
@@ -32,7 +30,6 @@ CREATE TABLE IF NOT EXISTS creators (
   UNIQUE KEY unique_creator_slug (Slug)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 3. Each series belongs to one creator (one-to-many relationship).
 CREATE TABLE IF NOT EXISTS series (
   SeriesID INT NOT NULL AUTO_INCREMENT,
   CreatorID INT NOT NULL,
@@ -49,7 +46,6 @@ CREATE TABLE IF NOT EXISTS series (
     ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- 4. Contact form submissions. UserID is optional for visitors.
 CREATE TABLE IF NOT EXISTS contact_messages (
   MessageID INT NOT NULL AUTO_INCREMENT,
   UserID INT NULL,
@@ -65,101 +61,68 @@ CREATE TABLE IF NOT EXISTS contact_messages (
     ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Starter creator records, matching the four existing website pages.
 INSERT INTO creators (Slug, Name, Tagline, Biography, ChannelURL, ImagePath)
 VALUES
-('ssundee', 'Ssundee',
- 'Minecraft challenges, mods, and unforgettable series.',
- 'Known for Minecraft videos, creative challenges, mod showcases, and collaborations, including the SkyFactory and Lucky Blocks features on this website.',
+('ssundee', 'Ssundee', 'Minecraft challenges, mods, and unforgettable series.',
+ 'Known for Minecraft videos, creative challenges, mod showcases, and collaborations.',
  'https://www.youtube.com/@SSundee/videos', '/images/Ssundeepf.jpg'),
-('sam', 'Sam Gladiator',
- 'Stories and adventures from the Minecraft community.',
+('sam', 'Sam Gladiator', 'Stories and adventures from the Minecraft community.',
  'Known for Minecraft roleplay and storytelling, including Yandere High School and Tokyo Soul.',
  'https://www.youtube.com/@SamGladiator/videos', '/images/sampf.jpg'),
-('aphmau', 'Aphmau',
- 'Characters, roleplay, and Minecraft stories.',
+('aphmau', 'Aphmau', 'Characters, roleplay, and Minecraft stories.',
  'Known for Minecraft roleplay and storytelling, including MyStreet and MC Comes Alive.',
  'https://www.youtube.com/@Aphmau/videos', '/images/aphpf.jpeg'),
-('stampy', 'Stampy',
- 'A colorful world of Minecraft adventures.',
+('stampy', 'Stampy', 'A colorful world of Minecraft adventures.',
  'Known for Minecraft gameplay and the memorable Stampy''s Lovely World and Stampy''s Adventures series.',
  'https://www.youtube.com/@stampylongnose/videos', '/images/stampypf.jpg')
 ON DUPLICATE KEY UPDATE
-  Name = VALUES(Name),
-  Tagline = VALUES(Tagline),
-  Biography = VALUES(Biography),
-  ChannelURL = VALUES(ChannelURL),
-  ImagePath = VALUES(ImagePath);
+  Name=VALUES(Name), Tagline=VALUES(Tagline), Biography=VALUES(Biography),
+  ChannelURL=VALUES(ChannelURL), ImagePath=VALUES(ImagePath);
 
--- Starter series. INSERT ... SELECT links each series to its creator by Slug.
 INSERT INTO series (CreatorID, Title, Description, VideoURL, ThumbnailPath, ReleaseYear)
-SELECT CreatorID, 'SkyFactory',
- 'The SkyFactory series is a popular Minecraft modpack that features a unique take on the game''s mechanics and gameplay.',
+SELECT CreatorID, 'SkyFactory', 'The SkyFactory series is a popular Minecraft modpack.',
  'https://www.youtube.com/embed/ddzrrKFu8Ok', '/images/skyfactory.jpg', 2017
-FROM creators WHERE Slug = 'ssundee'
-ON DUPLICATE KEY UPDATE
-  Description = VALUES(Description), VideoURL = VALUES(VideoURL),
-  ThumbnailPath = VALUES(ThumbnailPath), ReleaseYear = VALUES(ReleaseYear);
+FROM creators WHERE Slug='ssundee'
+ON DUPLICATE KEY UPDATE Description=VALUES(Description), VideoURL=VALUES(VideoURL);
 
 INSERT INTO series (CreatorID, Title, Description, VideoURL, ThumbnailPath, ReleaseYear)
-SELECT CreatorID, 'Lucky Blocks',
- 'The Lucky Blocks mod adds a variety of new blocks to Minecraft, each with unique and unpredictable effects.',
+SELECT CreatorID, 'Lucky Blocks', 'Lucky Blocks adds unique and unpredictable effects to Minecraft.',
  'https://www.youtube.com/embed/vt3baC4zEOE', '/images/luckyblocks.jpg', 2017
-FROM creators WHERE Slug = 'ssundee'
-ON DUPLICATE KEY UPDATE
-  Description = VALUES(Description), VideoURL = VALUES(VideoURL),
-  ThumbnailPath = VALUES(ThumbnailPath), ReleaseYear = VALUES(ReleaseYear);
+FROM creators WHERE Slug='ssundee'
+ON DUPLICATE KEY UPDATE Description=VALUES(Description), VideoURL=VALUES(VideoURL);
 
 INSERT INTO series (CreatorID, Title, Description, VideoURL, ThumbnailPath, ReleaseYear)
-SELECT CreatorID, 'Yandere High School',
- 'Sam begins his first day at Akademi High School, where he meets new friends and discovers a strange new world.',
+SELECT CreatorID, 'Yandere High School', 'Sam begins his first day at Akademi High School.',
  'https://www.youtube.com/embed/pzBt4KZrWCY', '/images/YHS.jpg', 2016
-FROM creators WHERE Slug = 'sam'
-ON DUPLICATE KEY UPDATE
-  Description = VALUES(Description), VideoURL = VALUES(VideoURL),
-  ThumbnailPath = VALUES(ThumbnailPath), ReleaseYear = VALUES(ReleaseYear);
+FROM creators WHERE Slug='sam'
+ON DUPLICATE KEY UPDATE Description=VALUES(Description), VideoURL=VALUES(VideoURL);
 
 INSERT INTO series (CreatorID, Title, Description, VideoURL, ThumbnailPath, ReleaseYear)
-SELECT CreatorID, 'Tokyo Soul',
- 'Sam starts a new life in Tokyo, meeting new people and facing a whole new set of adventures.',
+SELECT CreatorID, 'Tokyo Soul', 'Sam starts a new life in Tokyo.',
  'https://www.youtube.com/embed/sAvCUxCL8Xg', '/TS.jpg', 2018
-FROM creators WHERE Slug = 'sam'
-ON DUPLICATE KEY UPDATE
-  Description = VALUES(Description), VideoURL = VALUES(VideoURL),
-  ThumbnailPath = VALUES(ThumbnailPath), ReleaseYear = VALUES(ReleaseYear);
+FROM creators WHERE Slug='sam'
+ON DUPLICATE KEY UPDATE Description=VALUES(Description), VideoURL=VALUES(VideoURL);
 
 INSERT INTO series (CreatorID, Title, Description, VideoURL, ThumbnailPath, ReleaseYear)
-SELECT CreatorID, 'MyStreet',
- 'A Minecraft roleplay series that follows Aphmau and her friends through friendship, comedy, and exciting adventures.',
+SELECT CreatorID, 'MyStreet', 'A Minecraft roleplay series following Aphmau and her friends.',
  'https://www.youtube.com/embed/Od0TYpe_JKo', '/images/mystreet.jpg', 2015
-FROM creators WHERE Slug = 'aphmau'
-ON DUPLICATE KEY UPDATE
-  Description = VALUES(Description), VideoURL = VALUES(VideoURL),
-  ThumbnailPath = VALUES(ThumbnailPath), ReleaseYear = VALUES(ReleaseYear);
+FROM creators WHERE Slug='aphmau'
+ON DUPLICATE KEY UPDATE Description=VALUES(Description), VideoURL=VALUES(VideoURL);
 
 INSERT INTO series (CreatorID, Title, Description, VideoURL, ThumbnailPath, ReleaseYear)
-SELECT CreatorID, 'MC Comes Alive',
- 'A Minecraft series featuring village life, new characters, and fun adventures.',
+SELECT CreatorID, 'MC Comes Alive', 'A Minecraft series featuring village life and new characters.',
  'https://www.youtube.com/embed/kKBcykiYvP4', '/images/mca.jpg', 2016
-FROM creators WHERE Slug = 'aphmau'
-ON DUPLICATE KEY UPDATE
-  Description = VALUES(Description), VideoURL = VALUES(VideoURL),
-  ThumbnailPath = VALUES(ThumbnailPath), ReleaseYear = VALUES(ReleaseYear);
+FROM creators WHERE Slug='aphmau'
+ON DUPLICATE KEY UPDATE Description=VALUES(Description), VideoURL=VALUES(VideoURL);
 
 INSERT INTO series (CreatorID, Title, Description, VideoURL, ThumbnailPath, ReleaseYear)
-SELECT CreatorID, 'Stampy''s Lovely World',
- 'Stampy''s iconic Minecraft series where he builds, explores, and goes on adventures with his friends.',
+SELECT CreatorID, 'Stampy''s Lovely World', 'Stampy builds, explores, and goes on adventures.',
  'https://www.youtube.com/embed/lWUkHA3yA90', '/images/time.jpg', 2012
-FROM creators WHERE Slug = 'stampy'
-ON DUPLICATE KEY UPDATE
-  Description = VALUES(Description), VideoURL = VALUES(VideoURL),
-  ThumbnailPath = VALUES(ThumbnailPath), ReleaseYear = VALUES(ReleaseYear);
+FROM creators WHERE Slug='stampy'
+ON DUPLICATE KEY UPDATE Description=VALUES(Description), VideoURL=VALUES(VideoURL);
 
 INSERT INTO series (CreatorID, Title, Description, VideoURL, ThumbnailPath, ReleaseYear)
-SELECT CreatorID, 'Stampy''s Adventures',
- 'Fun Minecraft adventures featuring Stampy and his friends as they explore new worlds and take on exciting challenges.',
+SELECT CreatorID, 'Stampy''s Adventures', 'Fun Minecraft adventures featuring Stampy and friends.',
  'https://www.youtube.com/embed/z2u6-0lBKHQ', '/images/ibs.jpg', 2014
-FROM creators WHERE Slug = 'stampy'
-ON DUPLICATE KEY UPDATE
-  Description = VALUES(Description), VideoURL = VALUES(VideoURL),
-  ThumbnailPath = VALUES(ThumbnailPath), ReleaseYear = VALUES(ReleaseYear);
+FROM creators WHERE Slug='stampy'
+ON DUPLICATE KEY UPDATE Description=VALUES(Description), VideoURL=VALUES(VideoURL);
