@@ -16,6 +16,8 @@ export default function Community() {
       setError(err.response?.data?.error || "Could not load community information.");
     }
   };
+  // Load the database records when the community page opens.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { loadData(); }, []);
   return (
     <main className="phase2-community">
