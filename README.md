@@ -41,6 +41,6 @@ For first admin bootstrap, set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD (12+ cha
 See [server/README.md](server/README.md) for API endpoints, database relationships, and Render setup. Existing Phase 1 screenshots remain in docs/screenshots.
 
 ## Deployment
-Deploy frontend as a static React build to GitHub Pages. The app uses hash-based routes for static hosting. Set `REACT_APP_API_URL` to your Render API URL before building. Deploy `server/` as a Render web service using `server/render.yaml`, provision PostgreSQL, then run migrations and seed commands from Render Shell. Set `CLIENT_ORIGIN` to the deployed frontend origin. GitHub Pages does not run Node.js APIs.
+Deploy frontend as a static React build to GitHub Pages. The app uses hash-based routes for static hosting. Set `REACT_APP_API_URL` to your Render API URL before building. Deploy `server/` as a Render web service using the root `render.yaml` Blueprint, provision PostgreSQL, then run migrations and seed commands from Render Shell. Set `CLIENT_ORIGIN` to the deployed frontend origin. GitHub Pages does not run Node.js APIs.
 
 This is a student fan-made educational project and is not affiliated with the featured creators or Mojang.
