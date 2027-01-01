@@ -1,7 +1,7 @@
 name: Build and deploy MC Golden Era
 on:
   push:
-    branches: [main, phase-2-backend]
+    branches: [main, phase-2-backend, golden-era-redesign]
   pull_request:
     branches: [main]
 permissions:
