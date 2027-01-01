@@ -18,7 +18,8 @@ export default function Account({ user, onLogout }) {
         <p className="phase2-eyebrow">MEMBER SPACE</p>
         <h1>Your account</h1>
         <p>Welcome, <strong>{user.Name}</strong>.</p>
-        <p>Account type: {user.Role}</p>
+        <p>Email: {user.Email}</p>
+        <p>Account type: <strong>{user.Role}</strong></p>
         <p>Visit the <Link to="/community">community archive</Link> to explore creators and series.</p>
         <button onClick={onLogout}>Log out</button>
       </section>
