@@ -1,5 +1,85 @@
-import {useState} from "react";import "../styles/Contact.css";import {apiRequest} from "../api";
-export default function Contact(){const [form,setForm]=useState({name:"",email:"",subject:"",message:""}),[state,setState]=useState({busy:false,error:"",success:""});
-function change(e){setForm(v=>({...v,[e.target.name]:e.target.value}));}
-async function submit(e){e.preventDefault();setState({busy:true,error:"",success:""});try{const d=await apiRequest("/contact",{method:"POST",body:JSON.stringify(form)});setState({busy:false,error:"",success:d.message});setForm({name:"",email:"",subject:"",message:""});}catch(err){setState({busy:false,error:err.message,success:""});}}
-return <main className="contact-page"><h1>Contact Us</h1><p>Have a suggestion for MC Golden Era? Send us a message!</p><form onSubmit={submit}><input name="name" placeholder="Your Name" value={form.name} onChange={change} minLength="2" maxLength="80" required/><input type="email" name="email" placeholder="Your Email" value={form.email} onChange={change} required/><input name="subject" placeholder="Subject" value={form.subject} onChange={change} minLength="3" maxLength="140" required/><textarea name="message" placeholder="Write your message..." value={form.message} onChange={change} minLength="10" maxLength="3000" required/><button disabled={state.busy}>{state.busy?"Sending...":"Send Message"}</button>{state.error&&<p role="alert" className="error-message">{state.error}</p>}{state.success&&<p role="status" className="success-message">{state.success}</p>}</form></main>;}
+import { useState } from "react";
+import axios from "axios";
+import API from "../api";
+import "../styles/Contact.css";
+
+function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: ""
+  });
+
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  function handleChange(e) {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError("");
+    setSuccess("");
+
+    try {
+      const result = await axios.post(API + "/contact", formData);
+      setSuccess(result.data.message);
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    } catch (err) {
+      setError(err.response?.data?.error || "Could not send the message.");
+    }
+  }
+
+  return (
+    <main className="contact-page">
+      <h1>Contact Us</h1>
+      <p>Have a suggestion for MC Golden Era? Send us a message!</p>
+
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          name="name"
+          placeholder="Your Name"
+          value={formData.name}
+          onChange={handleChange}
+          required
+        />
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Your Email"
+          value={formData.email}
+          onChange={handleChange}
+          required
+        />
+
+        <input
+          type="text"
+          name="subject"
+          placeholder="Subject"
+          value={formData.subject}
+          onChange={handleChange}
+          required
+        />
+
+        <textarea
+          name="message"
+          placeholder="Write your message..."
+          value={formData.message}
+          onChange={handleChange}
+          required
+        />
+
+        <button type="submit">Send Message</button>
+
+        {error && <p className="error-message">{error}</p>}
+        {success && <p className="success-message">{success}</p>}
+      </form>
+    </main>
+  );
+}
+
+export default Contact;
