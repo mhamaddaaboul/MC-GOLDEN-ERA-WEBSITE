@@ -1,6 +1,79 @@
-import {useEffect,useState} from "react";import {apiRequest} from "../api";
-export default function Community(){const [creators,setCreators]=useState([]),[series,setSeries]=useState([]),[comments,setComments]=useState({}),[drafts,setDrafts]=useState({}),[error,setError]=useState("");
-useEffect(()=>{Promise.all([apiRequest("/creators"),apiRequest("/series")]).then(([c,s])=>{setCreators(c.creators);setSeries(s.series);}).catch(e=>setError(e.message));},[]);
-async function show(id){try{const d=await apiRequest("/comments/series/"+id);setComments(v=>({...v,[id]:d.comments}));}catch(e){setError(e.message);}}
-async function post(id){try{await apiRequest("/comments/series/"+id,{method:"POST",body:JSON.stringify({body:drafts[id]||""})});setDrafts(v=>({...v,[id]:""}));await show(id);}catch(e){setError(e.message);}}
-return <main className="phase2-community"><header><p className="phase2-eyebrow">THE COMMUNITY ARCHIVE</p><h1>Creators & series</h1><p>Explore the creators behind the memories. Log in to join the conversation.</p></header>{error&&<p role="alert" className="phase2-error">{error}</p>}<section className="phase2-creators">{creators.map(c=><article key={c.id}><img src={`${process.env.PUBLIC_URL}${c.image_path||"/logo192.png"}`} alt={c.name}/><div><h2>{c.name}</h2><p>{c.tagline}</p><a href={c.channel_url} target="_blank" rel="noreferrer">Visit channel ↗</a></div></article>)}</section><section className="phase2-series">{series.map(s=><article key={s.id}><small>{s.creator_name}{s.release_year?" · "+s.release_year:""}</small><h2>{s.title}</h2><p>{s.description}</p>{s.video_url&&<a href={s.video_url} target="_blank" rel="noreferrer">Watch series ↗</a>}<button onClick={()=>show(s.id)}>View discussion</button>{comments[s.id]&&<div className="phase2-discussion">{comments[s.id].map(c=><p key={c.id}><strong>{c.author}:</strong> {c.body}</p>)}<textarea value={drafts[s.id]||""} onChange={e=>setDrafts(v=>({...v,[s.id]:e.target.value}))} placeholder="Share a memory..." maxLength="1000"/><button onClick={()=>post(s.id)}>Post comment</button></div>}</article>)}</section></main>;}
+import { useEffect, useState } from "react";
+import axios from "axios";
+import API from "../api";
+import "../styles/Phase2.css";
+
+export default function Community() {
+  const [creators, setCreators] = useState([]);
+  const [series, setSeries] = useState([]);
+  const [error, setError] = useState("");
+
+  const loadData = async () => {
+    try {
+      const creatorResult = await axios.get(API + "/creators");
+      const seriesResult = await axios.get(API + "/series");
+
+      setCreators(creatorResult.data);
+      setSeries(seriesResult.data);
+    } catch (err) {
+      setError(err.response?.data?.error || "Could not load community information.");
+    }
+  };
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  return (
+    <main className="phase2-community">
+      <header>
+        <p className="phase2-eyebrow">THE COMMUNITY ARCHIVE</p>
+        <h1>Creators & Series</h1>
+        <p>Explore the Minecraft creators and series from the Golden Era.</p>
+      </header>
+
+      {error && <p className="phase2-error">{error}</p>}
+
+      <h2>Featured Creators</h2>
+      <section className="phase2-creators">
+        {creators.map((creator) => (
+          <article key={creator.CreatorID}>
+            <img
+              src={process.env.PUBLIC_URL + creator.ImagePath}
+              alt={creator.Name}
+            />
+            <div>
+              <h3>{creator.Name}</h3>
+              <p>{creator.Tagline}</p>
+              <a href={creator.ChannelURL} target="_blank" rel="noreferrer">
+                Visit channel
+              </a>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <h2>Featured Series</h2>
+      <section className="phase2-series">
+        {series.map((item) => (
+          <article key={item.SeriesID}>
+            {item.ThumbnailPath && (
+              <img
+                src={process.env.PUBLIC_URL + item.ThumbnailPath}
+                alt={item.Title}
+              />
+            )}
+            <p className="series-byline">{item.CreatorName}</p>
+            <h3>{item.Title}</h3>
+            <p>{item.Description}</p>
+            {item.VideoURL && (
+              <a href={item.VideoURL} target="_blank" rel="noreferrer">
+                Watch series
+              </a>
+            )}
+          </article>
+        ))}
+      </section>
+    </main>
+  );
+}
