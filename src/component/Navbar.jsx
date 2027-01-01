@@ -54,6 +54,8 @@ function Navbar() {
               <Link to="/features"><span>02</span> Website features</Link>
               <Link to="/about"><span>03</span> Our story</Link>
               <Link to="/contact"><span>04</span> Contact the team</Link>
+              <Link to="/account"><span>05</span> Member account</Link>
+              <Link to="/admin"><span>06</span> Admin dashboard</Link>
             </div>
             <div className="explore-group explore-creators">
               <p>THE CREATORS</p>
