@@ -2,7 +2,7 @@
 
 .app-shell {
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: clip;
   background:
     radial-gradient(circle at 15% 18%, rgba(59, 86, 150, .12), transparent 28%),
     radial-gradient(circle at 90% 32%, rgba(244, 189, 78, .07), transparent 24%),
