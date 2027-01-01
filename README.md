@@ -132,7 +132,7 @@ Before the GitHub Pages build, add a repository Actions variable named `REACT_AP
 
 The backend can be deployed to Render using the root `render.yaml`. MySQL must be reachable from Render. XAMPP's local `localhost` database is not accessible to a hosted service, so provide an external MySQL database and set `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` and `DB_PORT` in the Render service environment. Never commit real database credentials.
 
-## Phase 2 submission checklist
+## Project report and group contribution\n\nA Phase 2 report outline is available at [docs/PHASE2_REPORT_TEMPLATE.md](docs/PHASE2_REPORT_TEMPLATE.md). Complete the screenshots and deployed URLs after final testing. Use [GROUP_CONTRIBUTION_TEMPLATE.md](GROUP_CONTRIBUTION_TEMPLATE.md) for the required contribution statement.\n\n## Phase 2 submission checklist
 
 - [x] Node.js backend using Express.
 - [x] Database CRUD routes for creators and series.
