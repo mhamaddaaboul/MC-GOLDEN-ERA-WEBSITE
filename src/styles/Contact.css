@@ -1,47 +1,49 @@
 .contact-page {
-  min-height: 100vh;
-  padding: 50px 20px;
+  min-height: calc(100vh - 80px);
+  padding: 65px 20px 90px;
   text-align: center;
-  color: white;
+  color: #f7f4e9;
+  background: radial-gradient(circle at 50% 0, rgba(244,189,78,.12), transparent 40%), #0b1020;
 }
-
+.contact-page h1 { margin: 0 0 10px; color: #fff4dc; font-size: clamp(40px,6vw,60px); letter-spacing: -2px; }
+.contact-page>p { color: #aeb9ce; }
 .contact-page form {
-  width: 90%;
-  max-width: 550px;
-  margin: 30px auto;
+  width: min(100%,600px);
+  margin: 34px auto;
+  padding: 30px;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 14px;
+  text-align: left;
+  border: 1px solid rgba(244,189,78,.2);
+  border-radius: 18px;
+  background: linear-gradient(145deg,#192440,#11182b);
+  box-shadow: 0 22px 60px rgba(0,0,0,.28);
 }
-
-.contact-page input,
- .contact-page textarea {
-  padding: 15px;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
+.contact-page input,.contact-page textarea {
+  width: 100%;
+  padding: 14px 15px;
+  color: #fff7e9;
+  background: #0c1427;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 9px;
+  font-size: 14px;
 }
-
-.contact-page textarea {
-  min-height: 150px;
-  resize: vertical;
-}
-
+.contact-page input::placeholder,.contact-page textarea::placeholder { color: #78849e; }
+.contact-page textarea { min-height: 150px; resize: vertical; }
+.contact-page input:focus,.contact-page textarea:focus { outline: 2px solid #e9b54c; border-color: transparent; }
 .contact-page button {
-  padding: 15px;
-  border: none;
-  border-radius: 8px;
-  background: #172b70;
-  color: white;
-  font-size: 16px;
+  padding: 14px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(135deg,#ffe194,#e9a934);
+  color: #211a16;
+  font-size: 14px;
+  font-weight: 1000;
   cursor: pointer;
+  transition: transform .2s ease,box-shadow .2s ease;
 }
-
-.contact-page button:hover {
-  background: #2949a8;
-}
-
- .success-message {
-  color: #a8ffbd;
-  font-weight: bold;
-}
+.contact-page button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(233,169,52,.2); }
+.success-message { color: #a8ffbd; font-weight: bold; }
+.error-message { color: #ffaaa6; font-weight: bold; }
+@media(max-width:600px){.contact-page form{padding:22px}}
