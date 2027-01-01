@@ -26,3 +26,7 @@ services:
         sync: false
       - key: DATABASE_SSL
         value: "true"
+      - key: SEED_ADMIN_EMAIL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
