@@ -36,7 +36,7 @@ function Ssundee() {
         >
 
           <img
-            src="/images/skyfactory.jpg"
+            src={`${process.env.PUBLIC_URL}/images/skyfactory.jpg`}
             alt="SkyFactory"
           />
 
@@ -60,7 +60,7 @@ function Ssundee() {
         >
 
           <img
-            src="/images/luckyblocks.jpg"
+            src={`${process.env.PUBLIC_URL}/images/luckyblocks.jpg`}
             alt="Lucky Blocks"
           />
 
