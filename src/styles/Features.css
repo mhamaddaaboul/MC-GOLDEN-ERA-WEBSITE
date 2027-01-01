@@ -1,60 +1,31 @@
 .features-page {
   min-height: calc(100vh - 80px);
-  padding: 65px 24px 80px;
-  color: white;
+  padding: 70px 22px 90px;
+  color: #f7f4e9;
   text-align: center;
-  background: linear-gradient(180deg, #d9f3ff, #4aa3ff, #06182f);
+  background: radial-gradient(circle at 50% 0, rgba(72,103,165,.24), transparent 44%), #0b1020;
 }
-
-.features-header p {
-  letter-spacing: 4px;
-  font-weight: bold;
-  color: #d5efff;
-}
-
-.features-header h1 {
-  margin: 10px 0;
-  font-size: clamp(36px, 5vw, 52px);
-}
-
-.features-header span {
-  font-size: 18px;
-}
-
+.features-header p { color: #e9b94f; letter-spacing: 3px; font-size: 10px; font-weight: 1000; }
+.features-header h1 { margin: 12px 0; color: #fff4dc; font-size: clamp(40px,6vw,62px); letter-spacing: -2px; }
+.features-header span { color: #aeb9ce; font-size: 15px; }
 .features-grid {
-  width: min(1100px, 100%);
-  margin: 45px auto 0;
+  width: min(1100px,100%);
+  margin: 48px auto 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
 }
-
 .feature-card {
-  padding: 28px;
+  position: relative;
+  padding: 31px;
   text-align: left;
-  border: 1px solid rgba(255,255,255,.25);
+  border: 1px solid rgba(255,255,255,.1);
   border-radius: 16px;
-  background: rgba(8,20,40,.35);
-  backdrop-filter: blur(12px);
-  transition: transform .25s ease,
-  background .25s ease;
+  background: linear-gradient(145deg,#1a2541,#11192d);
+  transition: transform .25s ease,border-color .25s ease,box-shadow .25s ease;
 }
-
-.feature-card:hover {
-  transform: translateY(-5px);
-  background: rgba(8,20,40,.5);
-}
-
-.feature-card h2 {
-  margin-top: 0;
-}
-
- .feature-card p {
-  line-height: 1.7;
-}
-
-@media (max-width: 650px) {
-  .features-grid {
-    grid-template-columns: 1fr;
-  }
-}
+.feature-card::before { content: "✦"; display: block; margin-bottom: 18px; color: #f2bf58; font-size: 22px; }
+.feature-card:hover { transform: translateY(-6px); border-color: rgba(244,189,78,.4); box-shadow: 0 18px 38px rgba(0,0,0,.25); }
+.feature-card h2 { margin: 0 0 9px; color: #fff1d4; font-size: 20px; }
+.feature-card p { margin: 0; color: #afbad0; line-height: 1.75; font-size: 14px; }
+@media(max-width:650px){.features-grid{grid-template-columns:1fr}.feature-card{padding:24px}}
