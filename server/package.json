@@ -1,8 +1,9 @@
 {
   "name": "mc-golden-era-backend",
   "version": "1.0.0",
-  "description": "MC Golden Era backend using the CSCI426 class examples",
+  "description": "MC Golden Era Node and Express backend",
   "main": "server.js",
+  "type": "module",
   "scripts": {
     "start": "node server.js"
   },
