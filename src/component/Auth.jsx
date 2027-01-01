@@ -68,7 +68,7 @@ function AuthForm({ signup, onLogin }) {
           </>
         ) : (
           <label>
-            Username or email
+            Admin username or member email
             <input name="identifier" value={form.identifier} onChange={handleChange} autoComplete="username" required />
           </label>
         )}
