@@ -40,7 +40,7 @@ function Stampy() {
         >
 
           <img
-            src="/images/time.jpg"
+            src={`${process.env.PUBLIC_URL}/images/time.jpg`}
             alt="Stampy's Lovely World"
           />
 
@@ -64,7 +64,7 @@ function Stampy() {
         >
 
           <img
-            src="/images/ibs.jpg"
+            src={`${process.env.PUBLIC_URL}/images/ibs.jpg`}
             alt="Stampy Adventures"
           />
 

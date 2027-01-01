@@ -11,7 +11,8 @@
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.2",
     "react-scripts": "5.0.1",
-    "web-vitals": "^2.1.4"
+    "web-vitals": "^2.1.4",
+    "axios": "^1.13.2"
   },
   "scripts": {
     "build": "react-scripts build",
@@ -36,5 +37,6 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  }
+  },
+  "homepage": "https://mhamaddaaboul.github.io/MC-GOLDEN-ERA-WEBSITE"
 }

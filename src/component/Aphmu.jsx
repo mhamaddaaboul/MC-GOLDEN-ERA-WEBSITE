@@ -33,7 +33,7 @@ function Aphmu() {
         >
 
           <img
-            src="/images/mystreet.jpg"
+            src={`${process.env.PUBLIC_URL}/images/mystreet.jpg`}
             alt="MyStreet"
           />
 
@@ -57,7 +57,7 @@ function Aphmu() {
         >
 
           <img
-            src="/images/mca.jpg"
+            src={`${process.env.PUBLIC_URL}/images/mca.jpg`}
             alt="Minecraft Comes Alive"
           />
 
