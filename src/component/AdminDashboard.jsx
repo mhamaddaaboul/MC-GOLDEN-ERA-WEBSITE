@@ -35,13 +35,13 @@ export default function AdminDashboard({ user, onLogout }) {
   };
 
   // Reload dashboard data when the logged-in user changes.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!user || user.Role !== "admin") {
       navigate("/login");
     } else {
       loadData();
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, navigate]);
 
   const addOrUpdateCreator = async (e) => {
