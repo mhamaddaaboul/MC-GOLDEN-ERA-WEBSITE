@@ -142,7 +142,7 @@ function AppRoutes() {
 
   return (
     <div className="app-shell">
-      <Navbar />
+      <Navbar user={user} onLogout={handleLogout} />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
